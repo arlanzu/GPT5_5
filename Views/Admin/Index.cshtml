@@ -1,0 +1,57 @@
+@model IReadOnlyList<GPT5_5.Domain.ContactRequest>
+
+@{
+    ViewData["Title"] = "Admin";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="mb-0">Admin</h1>
+    <a class="btn btn-primary" asp-controller="Admin" asp-action="Create">Create</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">No contact requests have been submitted yet.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Message</th>
+                    <th>Reply</th>
+                    <th>Created</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var request in Model)
+                {
+                    <tr>
+                        <td>@request.Name</td>
+                        <td>@request.Email</td>
+                        <td>@(request.Phone ?? "-")</td>
+                        <td class="text-break">@request.Message</td>
+                        <td>@(string.IsNullOrWhiteSpace(request.Reply) ? "No reply" : "Replied")</td>
+                        <td>@request.CreatedAt.ToString("u")</td>
+                        <td class="text-end">
+                            <div class="btn-group" role="group" aria-label="Request actions">
+                                <a class="btn btn-sm btn-outline-secondary" asp-controller="Admin" asp-action="Details" asp-route-id="@request.Id">Details</a>
+                                <a class="btn btn-sm btn-outline-secondary" asp-controller="Admin" asp-action="Edit" asp-route-id="@request.Id">Edit</a>
+                                <a class="btn btn-sm btn-outline-secondary" asp-controller="Admin" asp-action="Reply" asp-route-id="@request.Id">Reply</a>
+                            </div>
+                            <form class="d-inline" asp-controller="Admin" asp-action="Delete" asp-route-id="@request.Id" method="post">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

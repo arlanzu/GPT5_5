@@ -1,0 +1,9 @@
+@{
+    ViewData["Title"] = "Thank You";
+}
+
+<h1>Thank you</h1>
+
+<p class="text-muted">@(TempData["ContactSubmissionStatus"] ?? "Your contact request was received successfully.")</p>
+
+<a class="btn btn-primary" asp-controller="Contact" asp-action="Contact">Send another request</a>

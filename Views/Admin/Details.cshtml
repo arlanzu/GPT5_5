@@ -1,0 +1,40 @@
+@model GPT5_5.Domain.ContactRequest
+
+@{
+    ViewData["Title"] = "Request Details";
+}
+
+<h1>Request Details</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Name</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">@Model.Email</dd>
+
+    <dt class="col-sm-3">Phone</dt>
+    <dd class="col-sm-9">@(Model.Phone ?? "-")</dd>
+
+    <dt class="col-sm-3">Message</dt>
+    <dd class="col-sm-9 text-break">@Model.Message</dd>
+
+    <dt class="col-sm-3">Reply</dt>
+    <dd class="col-sm-9 text-break">@(Model.Reply ?? "-")</dd>
+
+    <dt class="col-sm-3">SubmissionToken</dt>
+    <dd class="col-sm-9">@Model.SubmissionToken</dd>
+
+    <dt class="col-sm-3">CreatedAt</dt>
+    <dd class="col-sm-9">@Model.CreatedAt.ToString("u")</dd>
+</dl>
+
+<div class="d-flex gap-2">
+    <a class="btn btn-primary" asp-controller="Admin" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+    <a class="btn btn-outline-primary" asp-controller="Admin" asp-action="Reply" asp-route-id="@Model.Id">Reply</a>
+    <a class="btn btn-outline-secondary" asp-controller="Admin" asp-action="Index">Back</a>
+    <form asp-controller="Admin" asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-outline-danger">Delete</button>
+    </form>
+</div>
